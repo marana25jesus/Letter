@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Letter for Shenna</title>
+<meta name="claude:search" content="A romantic courtship letter website addressed to Shenna Cayabyab. It has a handwritten-style love letter on lined paper, six fixed sticky-note photo frames, five songs with audio players that play short clips and two highlighted favorites, a soft purple theme with gently falling leaves, and a feedback box for her reply. Also known as a digital love letter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e4daf0;--bg2:#d3c3e8;--paper:#f5f0fa;--ink:#2d2340;--soft:#6a5a85;--rose:#7a47b8;--rose2:#a98bd6;--note:#ddc9f7;--line:#d6c8e6;--card:#efe8f7;--shadow:0 10px 30px rgba(70,40,110,.2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#19131f;--bg2:#251c33;--paper:#281f36;--ink:#eee6f8;--soft:#b8a9d2;--rose:#b896ee;--rose2:#7a47b8;--note:#c7b2ea;--line:#3d3152;--card:#2e2440;--shadow:0 10px 30px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--bg:#19131f;--bg2:#251c33;--paper:#281f36;--ink:#eee6f8;--soft:#b8a9d2;--rose:#b896ee;--rose2:#7a47b8;--note:#c7b2ea;--line:#3d3152;--card:#2e2440;--shadow:0 10px 30px rgba(0,0,0,.45)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 20% 0%,var(--bg2),var(--bg) 60%) fixed;color:var(--ink);font-family:Lora,Georgia,serif;line-height:1.75;min-height:100vh}
+#leaves{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.leaf{position:absolute;top:0;left:var(--l);width:var(--s);height:var(--s);background:linear-gradient(135deg,transparent 47%,rgba(255,255,255,.4) 48% 52%,transparent 53%),var(--c);border-radius:0 100% 0 100%;opacity:.4;will-change:transform;animation:fall var(--d) linear var(--dl) infinite}
+@keyframes fall{from{transform:translate3d(0,-12vh,0) rotate(0)}50%{transform:translate3d(var(--x),50vh,0) rotate(280deg)}to{transform:translate3d(calc(var(--x) * -1),112vh,0) rotate(560deg)}}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 18px 70px}
+h2{font-family:Caveat,cursive;font-size:2.2rem;color:var(--rose);margin:56px 0 6px;text-align:center}
+.sub{text-align:center;color:var(--soft);margin:0 0 22px;font-style:italic}
+.hero{text-align:center;padding:30px 0 6px;animation:rise .9s ease both}
+.hero .big{font-size:2.6rem;display:block}
+.hero p{font-family:Caveat,cursive;font-size:1.5rem;color:var(--soft);margin:0}
+.paper{position:relative;background:var(--paper);border-radius:6px;padding:40px 34px 34px 56px;box-shadow:var(--shadow);margin-top:18px;animation:rise 1.1s .15s ease both;background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);background-position:0 18px}
+.paper::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:var(--rose2);opacity:.55}
+.paper p{margin:0 0 17px;font-size:1.05rem;line-height:34px}
+.paper .dear{font-family:Caveat,cursive;font-size:2rem;line-height:34px;color:var(--rose)}
+.paper .key{font-family:Caveat,cursive;font-size:1.95rem;line-height:1.3;color:var(--ink);background:linear-gradient(transparent 62%,rgba(169,139,214,.5) 62% 64px);display:inline;padding:0 3px}
+.sign{font-family:Caveat,cursive;font-size:1.8rem;color:var(--rose);margin-top:20px;line-height:1.2}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* sticky photo frames */
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px 22px;padding:16px 4px}
+.note{position:relative;margin:0;background:var(--note);padding:14px 14px 10px;box-shadow:0 8px 16px rgba(0,0,0,.2);transform:rotate(var(--r,-2deg));transition:transform .25s}
+.note:nth-child(5n+1){--r:-2.5deg}.note:nth-child(5n+2){--r:2deg}.note:nth-child(5n+3){--r:-.8deg}.note:nth-child(5n+4){--r:2.6deg}.note:nth-child(5n){--r:-1.6deg}
+.note:hover{transform:rotate(0) scale(1.04);z-index:2}
+.note::before{content:"";position:absolute;top:-11px;left:50%;width:70px;height:22px;margin-left:-35px;background:rgba(169,139,214,.6);transform:rotate(-3deg)}
+.note img,.ph{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:rgba(122,71,184,.12)}
+.ph{display:grid;place-items:center;text-align:center;color:var(--rose);font-family:Caveat,cursive;font-size:1.4rem;border:2px dashed var(--rose2)}
+.note figcaption{font-family:Caveat,cursive;font-size:1.35rem;color:#2d2340;text-align:center;line-height:1.3;margin-top:6px}
+/* songs */
+.songs{display:grid;gap:16px}
+.song{display:flex;align-items:flex-start;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 4px 14px rgba(70,40,110,.1)}
+.disc{flex:none;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--rose),var(--rose2),var(--rose));display:grid;place-items:center;color:#fff;font-size:1.4rem;box-shadow:inset 0 0 0 18px #0002;cursor:pointer;border:0;font-family:inherit}
+.song.playing .disc{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.info{min-width:0;flex:1}
+.song h3{margin:0;font-size:1.1rem;line-height:1.3}
+.song p{margin:0;color:var(--soft);font-size:.92rem;line-height:1.4}
+.clip{display:block;color:var(--soft);font-size:.78rem;font-style:italic;margin-top:4px}
+.info audio{display:block;width:100%;height:36px;margin-top:8px}
+.song.fav{border:2px solid var(--rose);background:linear-gradient(135deg,var(--card),rgba(169,139,214,.28));box-shadow:0 10px 28px rgba(122,71,184,.3);position:relative;padding:22px 18px 18px;flex-wrap:wrap}
+.song.fav .ded{width:100%;order:3;margin:6px 0 0;font-family:Caveat,cursive;font-size:1.55rem;color:var(--rose);line-height:1.3}
+.song.fav .ded i{font-style:normal;display:inline-block;animation:beat 1.3s infinite}
+.song.fav .tag{position:absolute;top:-12px;left:18px;background:var(--rose);color:#fff;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 12px;border-radius:999px}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.35)}60%{transform:scale(1.1)}}
+/* feedback */
+.fb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 14px rgba(70,40,110,.1)}
+.fb textarea{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;min-height:110px;resize:vertical}
+.fb button.send{font:600 1rem Lora,serif;background:var(--rose);color:#fff;border:0;border-radius:999px;padding:10px 22px;cursor:pointer}
+.fb button.send:hover{filter:brightness(1.08)}
+.list{margin-top:20px;display:grid;gap:12px}
+.c{position:relative;background:var(--paper);border-left:4px solid var(--rose2);border-radius:8px;padding:10px 14px}
+.c b{font-family:Caveat,cursive;font-size:1.3rem;color:var(--rose)}
+.c small{color:var(--soft);margin-left:8px}
+.c p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.c .x{position:absolute;top:4px;right:8px;border:0;background:none;color:var(--soft);cursor:pointer}
+.note-fb{color:var(--soft);font-size:.85rem;font-style:italic;margin:8px 0 0}
+footer{text-align:center;color:var(--soft);font-family:Caveat,cursive;font-size:1.5rem;margin-top:60px}
+@media(max-width:520px){
+  html,body{overflow-x:hidden}
+  body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  main{width:100%;padding:16px 12px 48px}
+  .hero{padding:18px 0 2px}
+  .hero .big{font-size:2.15rem}
+  .hero p{font-size:1.25rem}
+  h2{font-size:1.85rem;margin:42px 0 5px}
+  .sub{font-size:.92rem;padding:0 8px;margin-bottom:18px}
+  .paper{margin-top:12px;padding:28px 18px 24px 38px;border-radius:5px}
+  .paper::before{left:25px}
+  .paper p{font-size:.95rem;line-height:30px;margin-bottom:14px}
+  .paper .dear{font-size:1.75rem;line-height:30px}
+  .paper .key{font-size:1.55rem;line-height:1.35}
+  .sign{font-size:1.55rem}
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;padding:12px 2px}
+  .note{padding:9px 9px 7px}
+  .note::before{width:54px;margin-left:-27px;height:17px;top:-8px}
+  .note figcaption{font-size:1.05rem}
+  .note:hover{transform:rotate(var(--r,-2deg))}
+  .ph{font-size:1.05rem}
+  .song{align-items:flex-start;gap:10px;padding:13px 10px;border-radius:13px}
+  .disc{width:46px;height:46px;font-size:1.1rem}
+  .song h3{font-size:.96rem}
+  .song p,.clip{font-size:.78rem}
+  .info audio{height:38px;max-width:100%;margin-top:6px}
+  .song.fav{padding:18px 10px 13px}
+  .song.fav .ded{font-size:1.25rem}
+  .song.fav .tag{left:10px;font-size:.62rem}
+  .fb{padding:14px;border-radius:13px}
+  .fb textarea{min-height:120px;font-size:16px}
+  .fb button.send{width:100%;min-height:44px}
+  .c{padding:9px 10px}
+  footer{font-size:1.25rem;margin-top:42px}
+  #leaves{height:100dvh}
+}
+
+@media(max-width:350px){
+  main{padding-inline:8px}
+  .paper{padding-left:32px}
+  .paper::before{left:21px}
+  .wall{gap:22px 8px}
+  .disc{width:42px;height:42px}
+}
+
+@media(pointer:coarse){
+  button,audio{touch-action:manipulation}
+  .fb textarea,.c{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div id="leaves" aria-hidden="true"></div>
+<main>
+<header class="hero"><span class="big">💌</span><p>for Shenna Cayabyab</p></header>
+
+<article class="paper">
+<p class="dear">Dear Shenna,</p>
+<p><span class="key">If you’re reading this, then thank you for letting me court you.</span></p>
+<p>I wanted to say that properly, so I wrote it down instead of rushing it over a text. You didn’t have to give me this chance, and I don’t take it lightly. Every conversation with you has quietly become the part of my day I look forward to most.</p>
+<p>I won’t promise you grand things I can’t keep. What I can promise is small and real: I’ll be patient, I’ll be honest, and I’ll show up. I’ll listen to the long stories and the silly ones. I’ll learn what makes you laugh until you can’t breathe, and what makes you need a quiet moment. I’ll respect your pace, your family, and your dreams.</p>
+<p>Take all the time you need. There’s no pressure and no deadline here. I’d rather earn a slow yes than rush a quick one, because you’re worth the wait, and so is doing this the right way.</p>
+<p>Kung pwede lang, gusto kong maging dahilan ng ngiti mo sa dulo ng mahabang araw. And if I’m ever not, tell me, and I’ll try harder.</p>
+<p>Thank you for the chance, for your kindness, and for being you. I hope this letter makes you smile even half as much as you make me. :></p>
+<div class="sign">Yours sincerely,<br>RJ 💜</div>
+</article>
+
+<h2>Little Moments</h2>
+<p class="sub">from back when we were just getting to know each other</p>
+<div class="wall" id="wall"></div>
+
+<h2>Songs for You</h2>
+<div class="songs" id="songs"></div>
+
+<h2>Tell Me Anything</h2>
+<p class="sub">your thoughts, big or small, are always welcome :></p>
+<form class="fb" id="feedbackForm">
+
+  <textarea
+    id="msg"
+    name="message"
+    maxlength="1000"
+    placeholder="Write your feedback, a reply, or just say hi…"
+    required
+  ></textarea>
+
+  <input
+    type="hidden"
+    name="_subject"
+    value="New feedback from Shenna's letter 💜"
+  >
+
+  <button class="send" id="send" type="submit">
+    Send feedback 💌
+  </button>
+
+  <p class="note-fb" id="fbnote" aria-live="polite"></p>
+
+</form>
+
+<footer>made with all my heart, Shenna ✨</footer>
+</main>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+
+/* ============ PHOTOS: 18 fixed frames ============
+   Paste each picture as a data:image/jpeg;base64,... string in "src"
+   (remote links are blocked on published pages). Optional caption in "cap". */
+var PHOTOS=[
+  {src:'943502394_1179004271333857_2581913415588154138_n.jpg',cap:''},
+  {src:'945188616_1176001234896773_3246237846311924245_n.jpg',cap:''},
+  {src:'946614186_1742374390638403_5282447414992716219_n.jpg',cap:''},
+  {src:'946658219_28584477377892056_2641937208693595523_n.jpg',cap:''},
+  {src:'946658341_1733936361599708_7349095837307857243_n.jpg',cap:''},
+  {src:'946816214_1584618440169438_5634492916206181358_n.jpg',cap:''},
+  {src:'946872150_932850373151268_8879702645099942198_n.jpg',cap:''},
+  {src:'950555428_2467164394109833_4200997458184988668_n.jpg',cap:''},
+  {src:'950669643_2350919942361380_3168071012724328816_n.jpg',cap:''},
+  {src:'950698147_2434057724102334_1445867544705001566_n.jpg',cap:''},
+  {src:'1470c9fc-0455-431c-b414-3c2af82a87cb.jpg',cap:''},
+  {src:'3b849dd6-4f58-416a-9997-90ffe721c2b0.jpg',cap:''},
+  {src:'52ea88cb-496e-4e4d-829f-bae7f1c2f4f2.jpg',cap:''},
+  {src:'8674d9c1-7b98-45ad-a556-584a7291f0e2.jpg',cap:''},
+  {src:'d93ad794-004b-4ce2-8292-74a5fb698172.jpg',cap:''},
+  {src:'e52f9f30-439a-44e9-af19-1ad6fa444476.jpg',cap:''},
+  {src:'f2ee912a-446b-40d8-a2ab-db94455f7df1.jpg',cap:''},
+  {src:'ff3d11d1-1107-4d3a-9d34-edfd7f3dec53.jpg',cap:''}
+];
+
+/* ============ SONGS ============ */
+var SONGS=[
+  {t:'Pwede ka ba?',a:'Frank Ely',src:'Pwede Ka Ba - Frank Ely.mp3',s:11,e:36,tag:'Dedicated to you',ded:'The first song that I dedicated to you.'},
+  {t:'Mundo',a:'IV of Spades',src:'Mundo - IV OF SPADES.mp3',s:87,e:117,tag:'Your favorite ♥'},
+  {t:'Double Take',a:'Dhruv',src:'double take - Dhruv.mp3',s:34,e:52},
+  {t:'Kusapiling',a:'Anthony Meneses',src:'Kusapiling - Anthony Meneses.mp3',s:49,e:68},
+  {t:'The Only Exception',a:'Paramore',src:'The Only Exception.mp3',s:61,e:84},
+  {t:'Tanging Hiling',a:'Noah Alejandre',src:'Tanging Hiling - Noah Alejandre.mp3',s:65,e:114,full:true},
+  {t:'Di ko Man Masambit',a:'It All Started In May',src:'Di Ko Man Masambit - It All Started In May.mp3',s:77,e:107,full:true},
+  {t:'Best Part',a:'Daniel Caesar feat. H.E.R.',src:'Best Part (feat. H.E.R.) - Daniel Caesar.mp3',s:116,e:129,full:true}
+];
+
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+
+/* photos */
+(function(){
+  var w=$('#wall');
+  PHOTOS.forEach(function(p,i){
+    var f=el('figure','note');
+    if(p.src){var im=el('img');im.src=p.src;im.alt='A memory with Shenna';f.appendChild(im)}
+    else{f.appendChild(el('div','ph','💜'))}
+    if(p.cap){f.appendChild(el('figcaption','',p.cap))}
+    w.appendChild(f);
+  });
+})();
+
+/* songs */
+(function(){
+  var box=$('#songs'),playing=null;
+  function fmt(t){return Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2)}
+
+  SONGS.forEach(function(s){
+    var card=el('div','song'+(s.tag?' fav':''));
+    if(s.tag)card.appendChild(el('span','tag',s.tag));
+
+    var disc=el('button','disc',s.tag?'♥':'♪');
+    disc.type='button';disc.setAttribute('aria-label','Play '+s.t);
+
+    var info=el('div','info');
+    info.appendChild(el('h3','',s.t));
+    info.appendChild(el('p','',s.a));
+    info.appendChild(el('small','clip','Our special part — '+fmt(s.s)+' – '+fmt(s.e)));
+
+    var au=el('audio');
+    au.controls=true;au.preload='metadata';au.src=encodeURI(s.src);
+    info.appendChild(au);
+
+    card.appendChild(disc);card.appendChild(info);
+    if(s.ded){
+      var d=el('p','ded',s.ded+' ');
+      d.appendChild(el('i','','❤️'));card.appendChild(d);
+    }
+    box.appendChild(card);
+
+    au.addEventListener('loadedmetadata',function(){
+      au.currentTime=0;
+    });
+    au.addEventListener('play',function(){
+      if(playing&&playing!==au)playing.pause();
+      playing=au;
+      card.classList.add('playing');
+    });
+    au.addEventListener('pause',function(){card.classList.remove('playing')});
+    au.addEventListener('ended',function(){
+      card.classList.remove('playing');
+      au.currentTime=0;
+    });
+
+    disc.addEventListener('click',function(){
+      if(au.paused){au.play().catch(function(){})}else{au.pause()}
+    });
+  });
+})();
+
+/* falling leaves */
+(function(){
+  var L=$('#leaves');
+  var cs=['#8f6bc0','#7a47b8','#a07ad6','#6d4aa0','#9a7fd0','#8fb08a'];
+  var W=window.innerWidth||400;
+  for(var i=0;i<26;i++){
+    var e=el('i','leaf'),st=e.style;
+    st.setProperty('--l',Math.round(Math.random()*W)+'px');
+    st.setProperty('--s',(20+Math.random()*20)+'px');
+    st.setProperty('--c',cs[i%cs.length]);
+    st.setProperty('--d',(13+Math.random()*13)+'s');
+    st.setProperty('--dl','-'+(Math.random()*26)+'s');
+    st.setProperty('--x',Math.round(Math.random()*180-90)+'px');
+    L.appendChild(e);
+  }
+})();
+})();
+
+const feedbackForm = document.getElementById("feedbackForm");
+const feedbackNote = document.getElementById("fbnote");
+const sendButton = document.getElementById("send");
+
+feedbackForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    feedbackNote.textContent = "Sending your message... 💜";
+    sendButton.disabled = true;
+
+    try {
+
+        const response = await fetch(
+            "https://formspree.io/f/mnpvnraq",
+            {
+                method: "POST",
+                body: new FormData(feedbackForm),
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        if (response.ok) {
+
+            feedbackNote.textContent =
+                "Your message has been sent! Thank you 💜";
+
+            feedbackForm.reset();
+
+        } else {
+
+            feedbackNote.textContent =
+                "Something went wrong. Please try again.";
+
+        }
+
+    } catch (error) {
+
+        feedbackNote.textContent =
+            "Unable to send your message. Check your connection.";
+
+    } finally {
+
+        sendButton.disabled = false;
+
+    }
+});
+</script>
+</body>
+</html>
