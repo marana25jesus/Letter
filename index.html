@@ -8,6 +8,167 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+/* --- Opening envelope --- */
+body.intro-active {
+  overflow: hidden;
+}
+
+main, #leaves {
+  transition: opacity .7s ease;
+}
+
+body.intro-active main,
+body.intro-active #leaves {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.mail-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, var(--bg2), var(--bg));
+  transition: opacity .7s ease, visibility .7s ease;
+}
+
+.mail-intro.opening {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .7s ease 1s, visibility 0s 1.7s;
+}
+
+.envelope-wrap {
+  text-align: center;
+  perspective: 900px;
+}
+
+.envelope-wrap p {
+  margin: 16px 0 0;
+  color: var(--soft);
+  font-family: Caveat, cursive;
+  font-size: 1.45rem;
+}
+
+.envelope {
+  position: relative;
+  display: block;
+  margin: 0 auto;
+  width: min(300px, 78vw);
+  height: 190px;
+  border: 0;
+  padding: 0;
+  background: #e0cef3;
+  box-shadow: 0 18px 40px rgba(70,40,110,.28);
+  cursor: pointer;
+  animation: envelopeFloat 2.4s ease-in-out infinite;
+  transition: transform .35s ease;
+}
+
+@media (hover: hover) {
+  .envelope:hover { transform: translateY(-7px); }
+}
+
+.mail-intro.opening .envelope {
+  animation-play-state: paused;
+  pointer-events: none;
+}
+
+.envelope:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 6px;
+}
+
+/* front of the envelope (the pocket): sits IN FRONT of the letter so the letter is tucked inside */
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0,50% 46%,100% 0,100% 100%,0 100%);
+  background: #d1bbea;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 56%;
+  clip-path: polygon(0 0,50% 88%,100% 0);
+  background: #bda1dc;
+  transform-origin: top;
+  transition: transform .75s ease, z-index 0s 0s;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* flap swings open, then drops behind the letter once it has passed the top edge */
+.mail-intro.opening .envelope::after {
+  transform: rotateX(180deg);
+  z-index: 0;
+  transition: transform .75s ease, z-index 0s .35s;
+}
+
+.letter-peek {
+  position: absolute;
+  left: 13%;
+  bottom: 10%;
+  width: 74%;
+  height: 74%;
+  padding: 18px 12px;
+  background: var(--paper);
+  color: var(--rose);
+  font-family: Caveat, cursive;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  transition: transform .7s ease .3s;
+  z-index: 1;
+}
+
+.mail-intro.opening .letter-peek {
+  transform: translateY(-95px);
+}
+
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  z-index: 5;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  display: grid;
+  place-items: center;
+  border: 4px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  background: var(--rose);
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: 0 5px 12px rgba(70,40,110,.25);
+  transition: transform .35s ease, opacity .35s ease;
+}
+
+.mail-intro.opening .seal {
+  opacity: 0;
+  transform: scale(1.35) rotate(20deg);
+}
+
+@keyframes envelopeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (max-width: 520px) {
+  .envelope { height: 170px; }
+  .envelope-wrap p { font-size: 1.25rem; }
+}
+</style>
+<style>
 :root{--bg:#e4daf0;--bg2:#d3c3e8;--paper:#f5f0fa;--ink:#2d2340;--soft:#6a5a85;--rose:#7a47b8;--rose2:#a98bd6;--note:#ddc9f7;--line:#d6c8e6;--card:#efe8f7;--shadow:0 10px 30px rgba(70,40,110,.2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#19131f;--bg2:#251c33;--paper:#281f36;--ink:#eee6f8;--soft:#b8a9d2;--rose:#b896ee;--rose2:#7a47b8;--note:#c7b2ea;--line:#3d3152;--card:#2e2440;--shadow:0 10px 30px rgba(0,0,0,.45)}}
 :root[data-theme="dark"]{--bg:#19131f;--bg2:#251c33;--paper:#281f36;--ink:#eee6f8;--soft:#b8a9d2;--rose:#b896ee;--rose2:#7a47b8;--note:#c7b2ea;--line:#3d3152;--card:#2e2440;--shadow:0 10px 30px rgba(0,0,0,.45)}
@@ -120,6 +281,16 @@ footer{text-align:center;color:var(--soft);font-family:Caveat,cursive;font-size:
 </style>
 </head>
 <body>
+<body class="intro-active">
+  <div class="mail-intro" id="mailIntro" role="dialog" aria-label="Open Shenna's letter">
+  <div class="envelope-wrap">
+    <div class="envelope" id="openLetter" role="button" tabindex="0" aria-label="Open the letter">
+      <span class="letter-peek">A letter just for you,<br>Shenna 💜</span>
+      <span class="seal">♥</span>
+    </div>
+    <p>Tap to open</p>
+  </div>
+</div>
 <div id="leaves" aria-hidden="true"></div>
 <main>
 <header class="hero"><span class="big">💌</span><p>for Shenna Cayabyab</p></header>
@@ -170,7 +341,38 @@ footer{text-align:center;color:var(--soft);font-family:Caveat,cursive;font-size:
 
 <footer>made with all my heart, Shenna ✨</footer>
 </main>
+<script>
+(function () {
+  const intro = document.getElementById("mailIntro");
+  const button = document.getElementById("openLetter");
 
+  if (!intro || !button) return;
+
+  var opened = false;
+
+  function openIt() {
+    if (opened) return;
+    opened = true;
+    intro.classList.add("opening");
+
+    // let the page start fading in while the envelope fades out
+    setTimeout(function () {
+      document.body.classList.remove("intro-active");
+    }, 1000);
+    setTimeout(function () {
+      intro.remove();
+    }, 1800);
+  }
+
+  button.addEventListener("click", openIt);
+  button.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openIt();
+    }
+  });
+})();
+</script>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
